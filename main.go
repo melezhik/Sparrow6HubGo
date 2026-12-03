@@ -48,6 +48,8 @@ func main() {
 	// public routes
 	//e.GET("/about", about)
 	e.GET("/", main_page)
+	e.GET("/examples", examples_page)
+	e.GET("/components", comp_page)
 	//e.GET("/check/:check/run", run_check_form)
 	//e.POST("/check/run", run_check)
 
@@ -97,4 +99,12 @@ func main() {
 
 func main_page(c *echo.Context) error {
 	return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.MainPage()))
+}
+
+func examples_page(c *echo.Context) error {
+  return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.ExamplesPage()))
+}
+
+func comp_page(c *echo.Context) error {
+  return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.CompPage()))
 }

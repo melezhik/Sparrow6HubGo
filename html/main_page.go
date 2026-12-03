@@ -8,11 +8,6 @@ func MainPage() string {
       <nav class="level">
         <!-- Left side -->
         <div class="level-left">
-          <div class="level-item">
-            <p class="subtitle is-5">
-              <strong>400</strong> plugins
-            </p>
-          </div>
           <form action="/search" method="GET">
             <div class="level-item">
               <div class="field has-addons">
