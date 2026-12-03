@@ -1,0 +1,181 @@
+package html
+
+func MainPage() string {
+	return `
+  <section class="section">
+    <div class="container">
+      <!-- Main container -->
+      <nav class="level">
+        <!-- Left side -->
+        <div class="level-left">
+          <div class="level-item">
+            <p class="subtitle is-5">
+              <strong><.plg-cnt></strong> plugins
+            </p>
+          </div>
+          <form action="/search" method="GET">
+            <div class="level-item">
+              <div class="field has-addons">
+                <p class="control">
+                  <input class="input" type="text" name="q" placeholder="Find a plugin">
+                </p>
+                <p class="control">
+                  <button class="button">
+                    Search
+                  </button>
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- Right side -->
+        <div class="level-right">
+          <p class="level-item"><strong>Home</strong></p>
+          <p class="level-item"><a href="/examples">Examples</a></p>
+          <p class="level-item"><a href="/search?q=all">Plugins</a></p>
+          <p class="level-item"><a href="/components">Components</a></p>
+          <p class="level-item"><a href="/news">News</a></p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Sparrow - Raku Automation Framework
+        </p>
+        <div class="panel-block">
+            <table class=table>
+            <tr>
+              <td>
+                <figure class="image is-128x128 is-1by1">
+                  <img src="/logos/logo.png">
+                </figure>
+              </td>
+              <td>
+                Sparrow is your one for all swiss army knife automation toolkit, useful for:<br>
+                - devops and operations<br>
+                - data engineers and scientists<br>
+                - qa engineers and test automations<br>
+                ---<br>
+                Check out some quick start <a href="/examples">examples</a>
+              </td>
+            </tr>
+            </table>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Why?
+        </p>
+        <div class="panel-block">
+          <p class="control">
+            Sparrow is a lightweight automation framework that could be used as drop-in replacement 
+            to Ansible or other frameworks suffering from unnecessary complexity and extra abstraction layers. 
+            Sparrow could be an efficient glue allowing people use their preferable scripting 
+            languages (Raku/Bash/Perl/Python/Ruby/Powershell) while adding useful features via Sparrow SDK:
+            <br>
+            ---
+            <br>
+              - tasks <strong>configuration</strong> (YAML and native programming languages support)<br>
+              - tasks <strong>documentation</strong> (markdown)<br>
+              - embedded <strong>testing</strong> (task check DSL) <br>
+              - tasks as <strong>libraries</strong> (plugins) <br>
+              - tasks <strong>distributions</strong> (plugins and repositories)<br>
+          </p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Cli
+        </p>                                                                                                                                                                    
+        <div class="panel-block">
+          <p class="control">
+            Sparrow plugins - small utilities are run via terminal or inlined in Bash/Shell - useful for quick and dirty way scripting.
+            Plugins <a href="https://github.com/melezhik/Sparrow6/blob/master/documentation/development.md" target="_blank">development</a> is easy and fun process powered by Sparrow SDK with support for many popular <a href="https://github.com/melezhik/Sparrow6?tab=readme-ov-file#supported-languages" target="_blank">languages</a>
+          </p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Raku integration
+        </p>                                                                                                                                                                    
+        <div class="panel-block">
+          <p class="control">
+            Sparrow provides <a href="https://raku.org" target="_blank">Raku</a> integration for plugins called as Raku <a href="https://github.com/melezhik/Sparrow6/blob/master/documentation/taskrunner.md" target="_blank">functions</a> - useful for more complex scenarios
+          </p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Text processing
+        </p>                                                                                                                                                                    
+        <div class="panel-block">
+          <p class="control">
+            Sparrow <a href="https://github.com/melezhik/Sparrow6/blob/master/documentation/taskchecks.md" target="_blank">task checks</a> - is awk on steroids - solid replacement for hard to maintain awk/sed/grep/perl scripts to mung your data.
+            See some Stack Overflow <a href="https://stackoverflow.com/search?q=Raku%2FSparrow" target="_blank">answers</a> referring Sparrow as a solution
+          </p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Eco system and extensions
+        </p>                                                                                                                                                                    
+        <div class="panel-block">
+          <p class="control">
+            Sparrow has rich <a href="/components">eco system</a> - meaning a lot of specialized extensions, including <a href="https://github.com/melezhik/sparky" target="_blank">Sparky/Sparrowdo</a> - Ansible replacement (cause we all know YAML coding pain ;-)
+          </p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Explore plugins
+        </p>                                                                                                                                                                    
+        <div class="panel-block">
+          <p class="control">
+            You don't need to know all bits to start using Sparrow, just start with exploring some useful <a href=/search?q=all>plugins</a> and slowly get your hands dirty with it, you'll love it!
+          </p>
+        </div>
+      </nav>
+
+      <nav class="panel">
+        <p class="panel-heading">
+          Quick start
+        </p>                                                                                                                                                                    
+        <div class="panel-block">
+          <table>
+            <tr>
+              <td>Eager to try it right now? here the way:<hr></td>
+            </tr>
+            <tr>
+              <td>
+                As Raku module, using zef manager<pre><code class="language-bash">zef install --/test Sparrow6</code></pre>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                On Alpine Linux as a native package<pre><code class="language-bash">sudo apk add raku-sparrow6</code></pre>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Plugins - run as cli task<pre><code class="language-bash">s6 --plg-run df-check@threshold=70</code></pre>
+Or as Raku task:<pre><code>use Sparrow6::DSL;
+task-run "check disk", "df-check", %(
+  :70threshold,
+);</code></pre>
+             </td>
+            </tr>
+          </table>
+        </div>
+      </nav>
+    </div>
+  </section>
+  </body>
+</html>
+`
+}

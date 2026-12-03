@@ -1,0 +1,102 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"log"
+	"os"
+	//"os/exec"
+
+	"github.com/labstack/echo/v5"
+	"github.com/labstack/echo/v5/middleware"
+	//"github.com/robert-nix/ansihtml"
+
+	//html_utils "html"
+
+	"net/http"
+	"sp6go/html"
+
+	"context"
+
+	"os/signal"
+	//"path/filepath"
+
+	"syscall"
+
+	"time"
+)
+
+func repoRoot() string {
+  hdir, _ :=  os.UserHomeDir()
+  return fmt.Sprintf("%s/repo", hdir)
+}
+
+func main() {
+
+	// Echo instances - public and private
+
+	// public
+	e1 := echo.New()
+
+	// private
+	e2 := echo.New()
+
+	// Middleware
+	e1.Use(middleware.RequestLogger()) // use the RequestLogger middleware with slog logger
+	e1.Use(middleware.Recover())       // recover panics as errors for proper error handling
+	e2.Use(middleware.RequestLogger()) // use the RequestLogger middleware with slog logger
+	e2.Use(middleware.Recover())       // recover panics as errors for proper error handling
+
+	// public routes
+	//e1.GET("/about", about)
+	e1.GET("/", main_page)
+	//e1.GET("/check/:check/run", run_check_form)
+	//e1.POST("/check/run", run_check)
+
+	server1 := &http.Server{
+		Addr:    "127.0.0.1:8888",
+		Handler: e1,
+	}
+
+	// Канал для перехвата критических ошибок запуска портов
+	errChan := make(chan error, 2)
+
+	// Запуск первого сервера в фоне (неблокирующий)
+	go func() {
+		log.Println("Start public dsci server, port :8888...")
+		if err := server1.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			errChan <- fmt.Errorf("public dsci server error: %w", err)
+		}
+	}()
+
+	// Канал для отслеживания сигналов завершения от ОС (Ctrl+C, SIGTERM)
+	stopChan := make(chan os.Signal, 1)
+	signal.Notify(stopChan, os.Interrupt, syscall.SIGTERM)
+
+	// Блокируем главный поток до первой ошибки или сигнала остановки
+	select {
+	case err := <-errChan:
+		log.Printf("Critical server(s) run error: %v", err)
+	case sig := <-stopChan:
+		log.Printf("Signal recieved %v. Start Graceful Shutdown...", sig)
+	}
+
+	// Выделяем 2 секунд на плавное закрытие активных соединений
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+
+	// Останавливаем оба сервера параллельно в горутинах
+	go func() {
+		if err := server1.Shutdown(ctx); err != nil {
+			log.Printf("Error when try to stop public dsci server: %v", err)
+		}
+	}()
+
+	// Ждем завершения таймаута контекста
+	<-ctx.Done()
+	log.Println("Both dsci servers successfully stopped.")
+}
+
+func main_page(c *echo.Context) error {
+	return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.MainPage()))
+}
