@@ -10,7 +10,7 @@ func MainPage() string {
         <div class="level-left">
           <div class="level-item">
             <p class="subtitle is-5">
-              <strong><.plg-cnt></strong> plugins
+              <strong>400</strong> plugins
             </p>
           </div>
           <form action="/search" method="GET">

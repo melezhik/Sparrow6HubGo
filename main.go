@@ -36,26 +36,24 @@ func main() {
 	// Echo instances - public and private
 
 	// public
-	e1 := echo.New()
+	e := echo.New()
 
-	// private
-	e2 := echo.New()
+  e.Static("/logos", "logos")
+  e.Static("/js", "js")
 
 	// Middleware
-	e1.Use(middleware.RequestLogger()) // use the RequestLogger middleware with slog logger
-	e1.Use(middleware.Recover())       // recover panics as errors for proper error handling
-	e2.Use(middleware.RequestLogger()) // use the RequestLogger middleware with slog logger
-	e2.Use(middleware.Recover())       // recover panics as errors for proper error handling
+	e.Use(middleware.RequestLogger()) // use the RequestLogger middleware with slog logger
+	e.Use(middleware.Recover())       // recover panics as errors for proper error handling
 
 	// public routes
-	//e1.GET("/about", about)
-	e1.GET("/", main_page)
-	//e1.GET("/check/:check/run", run_check_form)
-	//e1.POST("/check/run", run_check)
+	//e.GET("/about", about)
+	e.GET("/", main_page)
+	//e.GET("/check/:check/run", run_check_form)
+	//e.POST("/check/run", run_check)
 
 	server1 := &http.Server{
 		Addr:    "127.0.0.1:8888",
-		Handler: e1,
+		Handler: e,
 	}
 
 	// Канал для перехвата критических ошибок запуска портов
