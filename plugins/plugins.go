@@ -68,7 +68,7 @@ func plugin_cache_dir ( name string, version string  ) string {
 
 }
 
-func plugin_repo_dir ( name string, version string  ) string {
+func plugin_repo_dir(name string, version string) string {
 
   hdir, _ := os.UserHomeDir()
 
@@ -76,7 +76,7 @@ func plugin_repo_dir ( name string, version string  ) string {
 
 }
 
-func PluginDeploy ( name string, version string ) (Plugin, error)  {
+func plugin_deploy(name string, version string) (Plugin, error)  {
 
 	meta := Plugin{}
 
