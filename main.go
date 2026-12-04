@@ -54,7 +54,7 @@ func main() {
 	e.GET("/components", comp_page)
 	e.GET("/news", news_page)
 	e.GET("/search", search_results)
-	//e.POST("/check/run", run_check)
+	e.GET("/plugin/:name/:version", plugin_page)
 
 	server1 := &http.Server{
 		Addr:    "127.0.0.1:8888",
@@ -126,7 +126,7 @@ func search_results(c *echo.Context) error {
       data += fmt.Sprintf(
       "<tr><td><a href=\"/plugin/%s/%s\">%s</a><br>%s</td></tr>\n",
        i.Name,
-       i.Version,
+       i.Index,
        i.Name,
        i.Description,
       )
@@ -181,3 +181,84 @@ func search_results(c *echo.Context) error {
         html.Header(), data))
   }
 }
+
+func plugin_page(c *echo.Context) error {
+
+  name := c.Param("name")
+  version := c.Param("version")
+
+  meta, err := plugins.PluginDeploy(name,version)
+
+  if err != nil {
+    return c.String(http.StatusInternalServerError, fmt.Sprintf("Internal error: %s", err))
+  }
+
+  return c.HTML(
+      http.StatusOK,
+      fmt.Sprintf(`
+    %s
+    <section class="section">
+    <div class="container">
+      <!-- Main container -->
+      <nav class="level">
+        <!-- Left side -->
+        <div class="level-left">
+          <form action="/search" method="GET">
+            <div class="level-item">
+              <div class="field has-addons">
+                <p class="control">
+                  <input class="input" type="text" name="q" placeholder="Find a plugin" value="%s">
+                </p>
+                <p class="control">
+                  <button class="button">
+                    Search
+                  </button>
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- Right side -->
+        <div class="level-right">
+          <p class="level-item"><a href="/">Home</a></p>
+          <p class="level-item"><a href="/examples">Examples</a></p>
+          <p class="level-item"><strong>Plugins</strong></p>
+          <p class="level-item"><a href="/components">Components</a></p>
+          <p class="level-item"><a href="/news">News</a></p>
+        </div>
+      </nav>
+      <nav class="panel">
+        <p class="panel-heading">
+          %s
+        </p>
+        <div class="panel-block">
+          <p class="control">
+            <strong>version:</strong>&nbsp;%s&nbsp;|&nbsp; 
+            <strong>date:</strong>&nbsp;%s&nbsp;|&nbsp;
+            <i>%s</i>&nbsp;|&nbsp;
+            <a href="%s" alt="source code">source code</a>
+          </p>
+        </div>
+        <div class="panel-block">
+         <p class="content" id="data">%s</p>
+        </div>
+      </nav>
+    </div>
+  </section>
+  <script>hljs.initHighlightingOnLoad();</script>
+  <script type="text/javascript">
+        ;(() => {
+                const str = document.getElementById("data").textContent;
+                var p = document.getElementById("data");
+                const div = document.createElement('div');
+                //div.className = 'markdown-body';
+                p.innerHTML = markdown.default(str)
+                //document.body.appendChild(div)
+        })()
+        </script>
+  </script>
+  </body>
+</html>
+  `, html.Header(), name, meta.Name, meta.Version, meta.Date, meta.Description, meta.URL, meta.Readme))
+}
+

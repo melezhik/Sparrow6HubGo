@@ -13,9 +13,10 @@ import (
 type Plugin struct {
 	Name string         `json:"name"`
 	Version string      `json:"version"`
+	Index       string      
 	Description string  `json:"description"`
-	URL     string      `json:"url"`
-  Category string   `json:"category"`
+	URL      string     `json:"url"`
+  Category string     `json:"category"`
   Readme   string
   Docfile  string
   Date     string
@@ -76,7 +77,7 @@ func plugin_repo_path(name string, version string) string {
 
 }
 
-func plugin_deploy(name string, version string) (Plugin, error)  {
+func PluginDeploy(name string, version string) (Plugin, error)  {
 
 	meta := Plugin{}
 
@@ -127,6 +128,8 @@ func plugin_deploy(name string, version string) (Plugin, error)  {
 		//log.Fatalf("Error parsing JSON: %v", err)
     return meta, err
 	}
+
+  meta.Index = version
 
   path = fmt.Sprintf("%s/README.md",ppc)
 

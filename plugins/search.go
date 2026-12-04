@@ -47,7 +47,7 @@ func Search( q string  ) ([]Plugin, error) {
 			version := parts[1]
 			// Process your variables
 			//fmt.Printf("First: %s, Second: %s\n", first, second)
-      meta, err := plugin_deploy(name,version)
+      meta, err := PluginDeploy(name,version)
       if err != nil {
         fmt.Printf("plugins.Search plugin_deploy(%s,%s) error: %s\n",name,version,err)
         continue
