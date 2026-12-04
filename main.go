@@ -14,9 +14,9 @@ import (
 	//html_utils "html"
 
 	"net/http"
-	"sp6go/html"
 
-	_ "sp6go/plugins"
+	"sp6go/html"
+  "sp6go/plugins"
 
 	"context"
 
@@ -53,7 +53,7 @@ func main() {
 	e.GET("/examples", examples_page)
 	e.GET("/components", comp_page)
 	e.GET("/news", news_page)
-	//e.GET("/check/:check/run", run_check_form)
+	e.GET("/search", search_results)
 	//e.POST("/check/run", run_check)
 
 	server1 := &http.Server{
@@ -114,4 +114,70 @@ func comp_page(c *echo.Context) error {
 
 func news_page(c *echo.Context) error {
   return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.NewsPage()))
+}
+
+func search_results(c *echo.Context) error {
+  list, err := plugins.Search(c.QueryParam("q"))
+  if err != nil {
+    return c.String(http.StatusInternalServerError, fmt.Sprintf("Internal error: %s", err))
+  } else {
+    data := ""
+    for  _, i := range list {
+      data += fmt.Sprintf(
+      "<tr><td><a href=\"/plugin/%s/%s\">%s</a><br>%s</td></tr>\n",
+       i.Name,
+       i.Version,
+       i.Name,
+       i.Description,
+      )
+    }
+    return c.HTML(
+      http.StatusOK,
+      fmt.Sprintf(`
+   %s
+   <section class="section">
+    <div class="container">
+      <!-- Main container -->
+      <nav class="level">
+        <!-- Left side -->
+        <div class="level-left">
+          <form action="/search" method="GET">
+            <div class="level-item">
+              <div class="field has-addons">
+                <p class="control">
+                  <input class="input" type="text" name="q" placeholder="Find a plugin">
+                </p>
+                <p class="control">
+                  <button class="button">
+                    Search
+                  </button>
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- Right side -->
+        <div class="level-right">
+          <p class="level-item"><strong>Home</strong></p>
+          <p class="level-item"><a href="/examples">Examples</a></p>
+          <p class="level-item"><a href="/search?q=all">Plugins</a></p>
+          <p class="level-item"><a href="/components">Components</a></p>
+          <p class="level-item"><a href="/news">News</a></p>
+        </div>
+      </nav>
+      <nav class="panel">
+        <p class="panel-heading">
+          Sparrow - Search Results
+        </p>
+        <div class="panel-block">
+          <table class="table">
+           %s
+          </table>
+        </div>
+      </nav>
+    </div>
+  <section>
+ </body>`,
+        html.Header(), data))
+  }
 }

@@ -36,7 +36,7 @@ func Search( q string  ) ([]Plugin, error) {
 
 		line := scanner.Text() // Get the current line as a string
 
-		fmt.Println(line)      // Process the line
+		//fmt.Println(line)      // Process the line
 
     // 1. Split the line by spaces into a slice
 		parts := strings.Fields(line)
@@ -57,12 +57,8 @@ func Search( q string  ) ([]Plugin, error) {
         list = append(list,meta)
       } else if strings.Contains(strings.ToLower(meta.Name), strings.ToLower(q)) {
         list = append(list,meta)
-      } else {
-        for _, element := range meta.Category {
-      		if strings.Contains(strings.ToLower(element), strings.ToLower(q)) {
-			      list = append(list,meta); break
-		      }
-	      }
+      } else if strings.Contains(strings.ToLower(meta.Category), strings.ToLower(q)) {
+        list = append(list,meta)
       }
 		} else {
 			// Handle lines that don't have enough data

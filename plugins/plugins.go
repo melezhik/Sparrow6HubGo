@@ -15,7 +15,7 @@ type Plugin struct {
 	Version string      `json:"version"`
 	Description string  `json:"description"`
 	URL     string      `json:"url"`
-  Category []string   `json:"category"`
+  Category string   `json:"category"`
   Readme   string
   Docfile  string
   Date     string
@@ -68,11 +68,11 @@ func plugin_cache_dir ( name string, version string  ) string {
 
 }
 
-func plugin_repo_dir(name string, version string) string {
+func plugin_repo_path(name string, version string) string {
 
   hdir, _ := os.UserHomeDir()
 
-  return fmt.Sprintf("%s/repo/%s/%s/%s", hdir, cache_root(), name, version )
+  return fmt.Sprintf("%s/repo/plugins/%s-v%s.tar.gz", hdir, name, version )
 
 }
 
@@ -81,12 +81,17 @@ func plugin_deploy(name string, version string) (Plugin, error)  {
 	meta := Plugin{}
 
   ppc := plugin_cache_dir(name, version)
-  ppr := plugin_repo_dir(name, version)
 
-  if _, err := os.Stat(ppc); errors.Is(err, os.ErrNotExist) {
-    log.Printf("deploy %s/%s-v%s.tar.gz to %s/%s/%s",ppr,name,version,ppc,name,version)
+  prp := plugin_repo_path(name, version)
+
+   _, err := os.Stat(ppc);
+
+  if errors.Is(err, os.ErrNotExist) {
+
+    log.Printf("deploy %s to %s",prp,ppc)
 
     err = os.MkdirAll(ppc, 0755)
+
 	  if err != nil {
 		  log.Println("Error creating directories:", err)
 		  return meta, err
@@ -94,9 +99,9 @@ func plugin_deploy(name string, version string) (Plugin, error)  {
     cmd := exec.Command(
       "tar",
       "-xzf",
-      fmt.Sprintf("%s/%s-%s.tar.gz",ppr,name,version), 
+      prp,
       "-C",
-      fmt.Sprintf("%s/%s/%s",ppc,name,version),
+      ppc,
     )
 
     _, err := cmd.CombinedOutput() // Run the command and wait for completion
@@ -104,17 +109,17 @@ func plugin_deploy(name string, version string) (Plugin, error)  {
     if err != nil {
       return meta, err
     }
-  } else {
+  } else if err != nil {
     return meta, err
   }
 
-  path := fmt.Sprintf("%s/%s/%s/sparrow.json",ppc,name,version)
+  path := fmt.Sprintf("%s/sparrow.json",ppc)
 
   fileBytes, err := os.ReadFile(path)
 
 	if err != nil {
 		//log.Fatalf("Error reading file: %v", err)
-    return meta, nil
+    return meta, err
 	}
 
 	err = json.Unmarshal(fileBytes, &meta)
@@ -123,7 +128,7 @@ func plugin_deploy(name string, version string) (Plugin, error)  {
     return meta, err
 	}
 
-  path = fmt.Sprintf("%s/%s/%s/README.md",ppc,name,version)
+  path = fmt.Sprintf("%s/README.md",ppc)
 
   _, err = os.Stat(path)
 
@@ -149,9 +154,9 @@ func plugin_deploy(name string, version string) (Plugin, error)  {
 	  meta.Date = formattedTime
 
   } else {
-
-      return meta, nil
+    return meta, err
   }
+
 
   return meta, nil
 }
