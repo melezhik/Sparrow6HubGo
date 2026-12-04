@@ -16,6 +16,8 @@ import (
 	"net/http"
 	"sp6go/html"
 
+	_ "sp6go/plugins"
+
 	"context"
 
 	"os/signal"
@@ -27,8 +29,8 @@ import (
 )
 
 func repoRoot() string {
-  hdir, _ :=  os.UserHomeDir()
-  return fmt.Sprintf("%s/repo", hdir)
+	hdir, _ := os.UserHomeDir()
+	return fmt.Sprintf("%s/repo", hdir)
 }
 
 func main() {
@@ -38,8 +40,8 @@ func main() {
 	// public
 	e := echo.New()
 
-  e.Static("/logos", "logos")
-  e.Static("/js", "js")
+	e.Static("/logos", "logos")
+	e.Static("/js", "js")
 
 	// Middleware
 	e.Use(middleware.RequestLogger()) // use the RequestLogger middleware with slog logger
@@ -102,9 +104,9 @@ func main_page(c *echo.Context) error {
 }
 
 func examples_page(c *echo.Context) error {
-  return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.ExamplesPage()))
+	return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.ExamplesPage()))
 }
 
 func comp_page(c *echo.Context) error {
-  return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.CompPage()))
+	return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.CompPage()))
 }
