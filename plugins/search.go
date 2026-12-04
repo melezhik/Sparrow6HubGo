@@ -12,6 +12,10 @@ import (
 
 func Search( q string  ) ([]Plugin, error) {
 
+  if q == "" {
+    q = "all"
+  }
+
   list := []Plugin{}
 
   path := index_file()
@@ -51,8 +55,14 @@ func Search( q string  ) ([]Plugin, error) {
       meta.Docfile = "" // we don't need documentation in search results
       if q == "all" {
         list = append(list,meta)
-      } else if strings.Contains(strings.ToLower(meta.Name), strings.ToLower(meta.Name)) {
+      } else if strings.Contains(strings.ToLower(meta.Name), strings.ToLower(q)) {
         list = append(list,meta)
+      } else {
+        for _, element := range meta.Category {
+      		if strings.Contains(strings.ToLower(element), strings.ToLower(q)) {
+			      list = append(list,meta); break
+		      }
+	      }
       }
 		} else {
 			// Handle lines that don't have enough data
@@ -71,8 +81,3 @@ func Search( q string  ) ([]Plugin, error) {
 
 }
 
-/*
-      if $name ~~ /<$q>/ {
-      if %plg-meta<category>:exists && %plg-meta<category> ~~ /<$q>/ {
-      if %plg-meta<url>:exists && %plg-meta<url> ~~ /<$q>/ {
-*/

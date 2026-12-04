@@ -52,6 +52,7 @@ func main() {
 	e.GET("/", main_page)
 	e.GET("/examples", examples_page)
 	e.GET("/components", comp_page)
+	e.GET("/news", news_page)
 	//e.GET("/check/:check/run", run_check_form)
 	//e.POST("/check/run", run_check)
 
@@ -109,4 +110,8 @@ func examples_page(c *echo.Context) error {
 
 func comp_page(c *echo.Context) error {
 	return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.CompPage()))
+}
+
+func news_page(c *echo.Context) error {
+  return c.HTML(http.StatusOK, fmt.Sprintf("%s %s", html.Header(), html.NewsPage()))
 }
