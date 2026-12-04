@@ -38,7 +38,7 @@ func cache_root() string {
 
 }
 
-func plugins_cnt() (int, error) {
+func PluginsCnt() (int, error) {
 
 	filename := index_file()
 

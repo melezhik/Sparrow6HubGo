@@ -121,7 +121,11 @@ func search_results(c *echo.Context) error {
   if err != nil {
     return c.String(http.StatusInternalServerError, fmt.Sprintf("Internal error: %s", err))
   } else {
+
     data := ""
+
+    cnt := len(list)
+
     for  _, i := range list {
       data += fmt.Sprintf(
       "<tr><td><a href=\"/plugin/%s/%s\">%s</a><br>%s</td></tr>\n",
@@ -172,13 +176,14 @@ func search_results(c *echo.Context) error {
         <div class="panel-block">
           <table class="table">
            %s
+          <tr><td>%d found for query: %s</td></tr>
           </table>
         </div>
       </nav>
     </div>
   <section>
  </body>`,
-        html.Header(), data))
+        html.Header(), data, cnt, c.QueryParam("q")))
   }
 }
 

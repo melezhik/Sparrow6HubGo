@@ -47,6 +47,7 @@ func NewsPage() string {
                   News
                 </th>
               </tr>
+              <tr><td><a href="https://github.com/melezhik/Sparrow6HubGo">12/04/2026</a></td><td>Sparrowhub.io web site rewritten on Golang</td></tr>
               <tr><td><a href="https://github.com/melezhik/Sparrow6/blob/master/posts/DataPipelines.md">09/15/2025</a></td><td>Data pipelines with Rakulang and Sparky</td></tr>
               <tr><td><a href="https://programming.dev/post/36699661">09/04/2025</a></td><td>How to pass sensitive data to sparrowdo scenario</td></tr>
               <tr><td><a href="https://github.com/melezhik/Sparrow6/blob/master/posts/CliAppDevelopement.md">08/01/2025</a></td><td>Quick start tutorial on Sparrow automation framework. How to quickly develop CLI utils using Bash and Sparrow</td></tr>
